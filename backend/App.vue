@@ -242,7 +242,7 @@ function changePage(offset) {
           :closable="false" description="当前仍可查询订单和商品。云函数更新后，刷新网页即可使用此页面。" />
         <GoodsPanel v-else-if="activeModule === 'goods'" :call="call" :run="run" :busy="busy" :money="money"
           :detail-available="features.includes('goods.detail')" :name-search-available="features.includes('goods.searchByTitle')" />
-        <CategoriesPanel v-else-if="activeModule === 'categories'" :call="call" :run="run" :busy="busy" />
+        <CategoriesPanel v-else-if="activeModule === 'categories'" :call="call" :run="run" :busy="busy" :manage="features.includes('categories.manage')" />
         <SettingsPanel v-else-if="activeModule === 'settings'" :call="call" :run="run" :busy="busy"
           :expanded="features.includes('settings.expanded')" />
         <section v-else>

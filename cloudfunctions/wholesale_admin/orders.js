@@ -32,11 +32,11 @@ async function handleRequest(db, uid, event) {
 
   const success = (data) => ({ code: 'OK', data });
   const invalid = (message) => ({ code: 'INVALID_REQUEST', message });
-  if (event?.action === 'session') return success({ features: ['goods.detail', 'goods.searchByTitle', 'categories.list', 'settings.get', 'settings.expanded'] });
+  if (event?.action === 'session') return success({ features: ['goods.detail', 'goods.searchByTitle', 'categories.list', 'categories.manage', 'settings.get', 'settings.expanded'] });
   if (event?.action === 'goods.list') return listGoods(db, event);
   if (event?.action === 'goods.detail') return detailGoods(db, event);
   if (event?.action === 'categories.list') return listCategories(db);
-  if (event?.action === 'categories.save') return saveCategory(db, event);
+  if (['categories.save', 'categories.create', 'categories.delete'].includes(event?.action)) return saveCategory(db, event);
   if (event?.action === 'settings.get') return getSettings(db, event);
   if (event?.action === 'settings.save') return saveSettings(db, event);
   if (event?.action === 'goods.save') return saveGoods(db, event);

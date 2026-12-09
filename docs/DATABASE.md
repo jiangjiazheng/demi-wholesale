@@ -144,4 +144,4 @@ npm run db:migrate
 
 商家商品管理复用 `wholesale_goods`。商品编号兼容 `_id` 和 `spuId`。上下架读取沿用小程序约定，`0`、`"0"` 和 `false` 为下架，保存写数字 `0` 或 `1`。主分类保存到 `categoryId`，保留 `categoryIds` 的已有补充关系；首页栏目保留键的原始类型。修改已有 SKU 售价时，优先更新 `priceInfo` 里 `priceType=1` 的价格，否则使用 `price`。同一事务重新计算商品最低和最高售价，保留库存、规格、成本及其他字段。金额仍为整数分。
 
-分类改名仅更新 `wholesale_categories` 的 `tree` 文档中的名称；现有分类 ID 和层级不变。店铺设置支持更新 `home`、`searchPopular`、`customerService` 的现有记录，沿用 `_id` 或 `key` 查找，拒绝重复项。首页栏目编辑支持改名和排序，保留栏目键、其他字段和商品关联。此批无需新集合或迁移。
+后台维护 `wholesale_categories` 的 `tree.items`，支持新增一级和子分类、编辑名称和 `thumbnail` 图片地址，以及删除无子分类且未被商品引用的分类。新增节点使用稳定的 `categoryId`。后台展示时折叠模板遗留的同名分组，原有分类层级和商品关联无需迁移。店铺设置支持更新 `home`、`searchPopular`、`customerService` 的现有记录，沿用 `_id` 或 `key` 查找，拒绝重复项。首页栏目编辑支持改名和排序，保留栏目键、其他字段和商品关联。此批无需新集合或迁移。
